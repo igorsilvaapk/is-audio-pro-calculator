@@ -20,7 +20,10 @@ jobs:
         with:
           channel: stable
 
-      - name: Preparar projeto
+      - name: Preparar projeto Android
+        run: flutter create . --platforms=android
+
+      - name: Baixar dependencias
         run: flutter pub get
 
       - name: Gerar APK
@@ -31,3 +34,4 @@ jobs:
         with:
           name: is-audio-pro-calculator-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
